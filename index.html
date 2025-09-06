@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroDrone Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 80" x="0px" y="0px"><path d="m63,42h-1c-3.0099487,0-5.6347656,1.6725464-7,4.1356201-1.3652344-2.4630737-3.9900513-4.1356201-7-4.1356201h-1c-.5522461,0-1,.4477539-1,1v1c0,4.4111328,3.5888672,8,8,8v4h-21v-4c4.4111328,0,8-3.5888672,8-8v-1c0-.5522461-.4477539-1-1-1h-1c-3.0099487,0-5.6347656,1.6725464-7,4.1356201-1.3652344-2.4630737-3.9900513-4.1356201-7-4.1356201h-1c-.5522461,0-1,.4477539-1,1v1c0,4.4111328,3.5888672,8,8,8v4H10v-4c4.4111328,0,8-3.5888672,8-8v-1c0-.5522461-.4477539-1-1-1h-1c-3.0099487,0-5.6347656,1.6725464-7,4.1356201-1.3652344-2.4630737-3.9900513-4.1356201-7-4.1356201h-1c-.5522461,0-1,.4477539-1,1v1c0,4.4111328,3.5888672,8,8,8v4H1c-.5522461,0-1,.4477539-1,1v6c0,.5522461.4477539,1,1,1h62c.5522461,0,1-.4477539,1-1v-6c0-.5522461-.4477539-1-1-1h-7v-4c4.4111328,0,8-3.5888672,8-8v-1c0-.5522461-.4477539-1-1-1Zm-24,2c0,3.3085938-2.6914062,6-6,6,0-3.3085938,2.6914062-6,6-6Zm-14,0c3.3085938,0,6,2.6914062,6,6-3.3085938,0-6-2.6914062-6-6Zm-9,0c0,3.3085938-2.6914062,6-6,6,0-3.3085938,2.6914062-6,6-6Zm-14,0c3.3085938,0,6,2.6914062,6,6-3.3085938,0-6-2.6914062-6-6Zm60,18H2v-4h60v4Zm-14-18c3.3085938,0,6,2.6914062,6,6-3.3085938,0-6-2.6914062-6-6Zm8,6c0-3.3085938,2.6914062-6,6-6,0,3.3085938-2.6914062,6-6,6Z" stroke-width="0"/><path d="m63,12h-4v-5c0-.5522461-.4477539-1-1-1h-1v-2h6c.5522461,0,1-.4477539,1-1s-.4477539-1-1-1h-6v-1c0-.5522461-.4477539-1-1-1h-4c-.5522461,0-1,.4477539-1,1v1h-6c-.5522461,0-1,.4477539-1,1s.4477539,1,1,1h6v2h-1c-.5522461,0-1,.4477539-1,1v5h-6v-5c0-.1972656-.0585938-.390625-.1679688-.5546875l-2.21875-3.328125c-1.3012695-1.9516602-3.4785156-3.1171875-5.8242188-3.1171875h-5.578125c-2.3457031,0-4.5229492,1.1655273-5.8242188,3.1171875l-2.21875,3.328125c-.109375.1640625-.1679688.3574219-.1679688.5546875v5h-6v-5c0-.5522461-.4477539-1-1-1h-1v-2h6c.5522461,0,1-.4477539,1-1s-.4477539-1-1-1h-6v-1c0-.5522461-.4477539-1-1-1h-4c-.5522461,0-1,.4477539-1,1v1H1c-.5522461,0-1,.4477539-1,1s.4477539,1,1,1h6v2h-1c-.5522461,0-1,.4477539-1,1v5H1c-.5522461,0-1,.4477539-1,1v4c0,.5522461.4477539,1,1,1h14.1315308l-6.666687,10h-3.4648438c-.5522461,0-1,.4477539-1,1v2c0,1.6542969,1.3457031,3,3,3h4c1.6542969,0,3-1.3457031,3-3v-1.6972656l7.5351562-11.3027344h2.68396l.8106689,3.2426758c.1113281.4448242.5112305.7573242.9702148.7573242h12c.4589844,0,.8588867-.3125.9702148-.7573242l.8106689-3.2426758h2.68396l7.5351562,11.3027344v1.6972656c0,1.6542969,1.3457031,3,3,3h4c1.6542969,0,3-1.3457031,3-3v-2c0-.5522461-.4477539-1-1-1h-3.4648438l-6.666687-10h14.1315308c.5522461,0,1-.4477539,1-1v-4c0-.5522461-.4477539-1-1-1Zm-10-10h2v4h-2V2Zm-2,6h6v4h-6v-4Zm-25.9492188-3.7734375c.9291992-1.394043,2.484375-2.2265625,4.1601562-2.2265625h5.578125c1.6757812,0,3.230957.8325195,4.1601562,2.2265625l1.182312,1.7734375h-5.3157959c-.4141235-1.161499-1.5137939-2-2.8157349-2s-2.4016113.838501-2.8157349,2h-5.3157959l1.182312-1.7734375Zm7.9492188,2.7734375c0,.5512695-.4487305,1-1,1s-1-.4487305-1-1,.4487305-1,1-1,1,.4487305,1,1Zm-10,1h6.1843262c.4141235,1.161499,1.5137329,2,2.8156738,2s2.4016113-.838501,2.8157349-2h6.1842651v4h-18v-4ZM9,2h2v4h-2V2Zm-2,6h6v4h-6v-4Zm5,23c0,.5512695-.4487305,1-1,1h-4c-.5512695,0-1-.4487305-1-1v-1h6v1Zm.4648438-3h-1.5963745l6.666687-10h1.5963745l-6.666687,10Zm24.7543945-8h-10.4384766l-.5-2h11.4384766l-.5,2Zm20.7807617,11c0,.5512695-.4487305,1-1,1h-4c-.5512695,0-1-.4487305-1-1v-1h6v1Zm-4.8684692-3h-1.5963745l-6.666687-10h1.5963745l6.666687,10Zm8.8684692-12H2v-2h60v2Z" stroke-width="0"/><path d="m32,28c.5522461,0,1-.4477539,1-1v-2c0-.5522461-.4477539-1-1-1s-1,.4477539-1,1v2c0,.5522461.4477539,1,1,1Z" stroke-width="0"/><path d="m31,33c0,.5522461.4477539,1,1,1s1-.4477539,1-1v-2c0-.5522461-.4477539-1-1-1s-1,.4477539-1,1v2Z" stroke-width="0"/><path d="m31,39c0,.5522461.4477539,1,1,1s1-.4477539,1-1v-2c0-.5522461-.4477539-1-1-1s-1,.4477539-1,1v2Z" stroke-width="0"/><path d="m25.75,27.7275391c.1347656.0620117.2763672.0908203.4160156.0908203.3789062,0,.7412109-.2163086.909668-.5834961l.8334961-1.8183594c.2299805-.5019531.0097656-1.0952148-.4926758-1.3256836-.5009766-.230957-1.0961914-.0102539-1.3256836.4926758l-.8334961,1.8183594c-.2299805.5019531-.0097656,1.0952148.4926758,1.3256836Z" stroke-width="0"/><path d="m23.5908203,30.0380859l-.8330078,1.8178711c-.2299805.5019531-.0092773,1.0957031.4926758,1.3256836.1347656.0620117.2763672.0908203.4160156.0908203.3789062,0,.7412109-.2163086.909668-.5834961l.8330078-1.8178711c.2299805-.5019531.0092773-1.0957031-.4926758-1.3256836-.5014648-.2319336-1.0952148-.0097656-1.3256836.4926758Z" stroke-width="0"/><path d="m21.0908203,35.4921875l-.8330078,1.8183594c-.2299805.5019531-.0092773,1.0957031.4926758,1.3256836.1347656.0620117.2763672.0908203.4160156.0908203.3789062,0,.7412109-.2163086.909668-.5834961l.8330078-1.8183594c.2299805-.5019531.0092773-1.0957031-.4926758-1.3256836-.5019531-.2319336-1.0957031-.0097656-1.3256836.4926758Z" stroke-width="0"/><path d="m37.9091797,24.5834961c-.2304688-.5019531-.8251953-.7211914-1.3256836-.4926758-.5024414.2304688-.7226562.8237305-.4926758,1.3256836l.8334961,1.8183594c.168457.3671875.5307617.5834961.909668.5834961.1396484,0,.28125-.0292969.4160156-.0908203.5024414-.2304688.7226562-.8237305.4926758-1.3256836l-.8334961-1.8183594Z" stroke-width="0"/><path d="m40.4091797,30.0380859c-.2304688-.5024414-.824707-.7236328-1.3256836-.4926758-.5019531.2299805-.7226562.8237305-.4926758,1.3256836l.8330078,1.8178711c.168457.3671875.5307617.5834961.909668.5834961.1396484,0,.28125-.0288086.4160156-.0908203.5019531-.2299805.7226562-.8237305.4926758-1.3256836l-.8330078-1.8178711Z" stroke-width="0"/><path d="m41.0908203,36.3251953l.8330078,1.8183594c.168457.3671875.5307617.5834961.909668.5834961.1396484,0,.28125-.0288086.4160156-.0908203.5019531-.2299805.7226562-.8237305.4926758-1.3256836l-.8330078-1.8183594c-.2299805-.5024414-.8261719-.7236328-1.3256836-.4926758-.5019531.2299805-.7226562.8237305-.4926758,1.3256836Z" stroke-width="0"/></svg>
+            </div>
+            <h1>AgroDrone Solutions</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#prices">Prices</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </nav>
+        <div class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Revolutionary Drone Solutions for Modern Agriculture</h2>
+            <p>Enhance crop monitoring, optimize resource usage, and increase yields with our cutting-edge drone technology</p>
+            <a href="#contact" class="cta-button">Get Started</a>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>About Us</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>AgroDrone Solutions is a leading provider of drone-based agricultural services, helping farmers optimize their operations through advanced aerial technology.</p>
+                    <p>Our team of experts combines agricultural knowledge with cutting-edge drone technology to deliver actionable insights that improve farm productivity and sustainability.</p>
+                </div>
+                <div class="about-image">
+                    <img src="Team of Innovators at DTU.png" alt="Team of Innovators at DTU" class="team-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services-section">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-camera"></i>
+                    <h3>Aerial Crop Monitoring</h3>
+                    <p>Regular aerial imaging to track crop health and identify issues early.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Field Mapping</h3>
+                    <p>Detailed topographic and vegetation mapping for better land management.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-tint"></i>
+                    <h3>Irrigation Analysis</h3>
+                    <p>Identify irrigation issues and optimize water usage across your fields.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-bug"></i>
+                    <h3>Pest Detection</h3>
+                    <p>Early detection of pest infestations to minimize crop damage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="prices" class="prices-section">
+        <div class="container">
+            <h2>Our Pricing Plans</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Basic</h3>
+                    <div class="price">₹15,000</div>
+                    <ul>
+                        <li>Farm size: Up to 5 acres</li>
+                        <li>Pesticide volume: 10 L</li>
+                        <li>One-time drone service</li>
+                        <li>Basic crop health reports</li>
+                        <li>Email support</li>
+                        <li>Data storage: 3 months</li>
+                    </ul>
+                    <a href="#contact" class="pricing-button">Select Plan</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="featured-tag">Most Popular</div>
+                    <h3>Standard</h3>
+                    <div class="price">₹25,000</div>
+                    <ul>
+                        <li>Farm size: 5-15 acres</li>
+                        <li>Pesticide volume: 20 L</li>
+                        <li>One-time drone service</li>
+                        <li>Detailed health analysis</li>
+                        <li>Irrigation recommendations</li>
+                        <li>Priority support</li>
+                        <li>Data storage: 12 months</li>
+                    </ul>
+                    <a href="#contact" class="pricing-button">Select Plan</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Premium</h3>
+                    <div class="price">₹40,000</div>
+                    <ul>
+                        <li>Farm size: 15+ acres</li>
+                        <li>Pesticide volume: 30 L</li>
+                        <li>One-time drone service</li>
+                        <li>Comprehensive analysis</li>
+                        <li>Pest detection alerts</li>
+                        <li>Yield prediction</li>
+                        <li>24/7 support</li>
+                        <li>Unlimited data storage</li>
+                    </ul>
+                    <a href="#contact" class="pricing-button">Select Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-button">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>1005, APJ 10th floor, Delhi Technological University</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <p>+91 8318130899</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>services@agrodronesolutions.com</p>
+                    </div>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3497.8529524521844!2d77.11171491508857!3d28.74965798237799!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d013a47a8bc3d%3A0xfc0cecf1d5f5a1cd!2sDelhi%20Technological%20University!5e0!3m2!1sen!2sin!4v1651234567890!5m2!1sen!2sin" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>AgroDrone Solutions</h3>
+                    <p>Revolutionizing agriculture with drone technology</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#prices">Prices</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Subscribe to Our Newsletter</h4>
+                    <form>
+                        <input type="email" placeholder="Enter your email">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 AgroDrone Solutions. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
