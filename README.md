@@ -1,7 +1,7 @@
-# AgroDrone Solutions Website
+# KriVayu Website
 
 ## Overview
-This is the website for AgroDrone Solutions, showcasing agricultural drone technology and services.
+This is the website for KriVayu, showcasing agricultural drone technology and services.
 
 ## Deployment Instructions
 
