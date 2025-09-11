@@ -4,6 +4,7 @@ const path = require('path');
 const fetch = require('node-fetch');
 const multer = require('multer');
 const fs = require('fs');
+require('dotenv').config();
 
 const app = express();
 const PORT = 3000;
@@ -44,7 +45,7 @@ app.post('/api/plant-disease', upload.single('plantImage'), async (req, res) => 
             return res.status(400).json({ success: false, error: 'No image file provided' });
         }
 
-        const GEMINI_API_KEY = 'AIzaSyDhBea5xL23PN9WG1yGJbJ2sKlD_uyB-TY';
+        const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
         const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`;
         
         // Use the image buffer from memory storage
@@ -258,7 +259,7 @@ app.post('/api/chat', async (req, res) => {
             return res.status(400).json({ success: false, error: 'Message is required' });
         }
         
-        const GEMINI_API_KEY = 'AIzaSyDhBea5xL23PN9WG1yGJbJ2sKlD_uyB-TY';
+        const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
         const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`;
         
         const SYSTEM_PROMPT = `You are KriVayu AI Assistant, an expert agricultural consultant specializing in:
@@ -330,7 +331,7 @@ app.post('/api/weather', async (req, res) => {
             return res.status(400).json({ success: false, error: 'City name is required' });
         }
         
-        const GEMINI_API_KEY = 'AIzaSyDhBea5xL23PN9WG1yGJbJ2sKlD_uyB-TY';
+        const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
         const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`;
         
         const weatherPrompt = `Provide current weather information for ${city}. Please respond in the following JSON format only, without any additional text or formatting:
