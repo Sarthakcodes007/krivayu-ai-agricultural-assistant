@@ -12,9 +12,9 @@ const PORT = 3000;
 app.use(cors());
 app.use(express.json());
 
-// Configure multer for file uploads
+// Configure multer for file uploads (memory storage for serverless)
 const upload = multer({
-    dest: 'uploads/',
+    storage: multer.memoryStorage(),
     limits: {
         fileSize: 10 * 1024 * 1024 // 10MB limit
     },
@@ -32,10 +32,8 @@ const upload = multer({
 // Serve static files
 app.use(express.static(path.join(__dirname)));
 
-// Create uploads directory if it doesn't exist
-if (!fs.existsSync('uploads')) {
-    fs.mkdirSync('uploads');
-}
+// Note: Using memory storage for serverless compatibility
+// No need to create uploads directory
 
 // Plant Disease Detection API endpoint
 app.post('/api/plant-disease', upload.single('plantImage'), async (req, res) => {
@@ -49,9 +47,8 @@ app.post('/api/plant-disease', upload.single('plantImage'), async (req, res) => 
         const GEMINI_API_KEY = 'AIzaSyDhBea5xL23PN9WG1yGJbJ2sKlD_uyB-TY';
         const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`;
         
-        // Read the uploaded image file
-        const imageBuffer = fs.readFileSync(req.file.path);
-        const base64Image = imageBuffer.toString('base64');
+        // Use the image buffer from memory storage
+        const base64Image = req.file.buffer.toString('base64');
         
         const PLANT_DISEASE_PROMPT = `You are an expert plant pathologist and agricultural consultant. Analyze this plant image for diseases, pests, or health issues.
         
@@ -237,17 +234,13 @@ app.post('/api/plant-disease', upload.single('plantImage'), async (req, res) => 
             res.status(500).json({ success: false, error: 'Invalid response from analysis service' });
         }
         
-        // Clean up uploaded file
-        fs.unlinkSync(req.file.path);
+        // No file cleanup needed with memory storage
         
     } catch (error) {
         console.error('Plant Disease API Error:', error.message);
         console.error('Full error:', error);
         
-        // Clean up uploaded file if it exists
-        if (req.file && fs.existsSync(req.file.path)) {
-            fs.unlinkSync(req.file.path);
-        }
+        // No file cleanup needed with memory storage
         
         res.status(500).json({ success: false, error: 'Server error occurred during plant analysis' });
     }
