@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Portal - KriVayu</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <div class="portal-container">
+        <header class="portal-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="noun-agriculture-drone-6379949.svg" alt="Drone Logo" class="drone-logo">
+                </div>
+                <h1>KriVayu</h1>
+            </div>
+            <div class="portal-nav">
+                <div class="language-switcher">
+                    <button class="language-btn active" data-lang="english">English</button>
+                    <button class="language-btn" data-lang="hindi">हिंदी</button>
+                    <button class="language-btn" data-lang="punjabi">ਪੰਜਾਬੀ</button>
+                </div>
+                <div class="farmer-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Rajesh Kumar</span>
+                </div>
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span data-i18n="logout">Logout</span>
+                </button>
+            </div>
+        </header>
+        
+        <main class="portal-main">
+            <!-- Orthomosaic Map Section -->
+            <section class="map-section">
+                <div class="map-header">
+                    <h2 data-i18n="farm_orthomosaic_map"><i class="fas fa-map"></i> Farm Orthomosaic Map</h2>
+                    <div class="map-controls">
+                        <button id="satelliteBtn" onclick="loadSentinelData()" class="control-btn active">🛰️ Satellite</button>
+                        <button onclick="toggleNDVIOverlay()" class="control-btn">🌱 Show NDVI</button>
+                        <button onclick="toggleEVIOverlay()" class="control-btn">🌿 Show EVI</button>
+                        <button onclick="toggleSatelliteView()" class="control-btn">📡 Show Satellite</button>
+                        <button onclick="updateMapView('terrain')" class="control-btn">🗻 Terrain</button>
+                        <button onclick="togglePesticideAreas()" class="control-btn">🧪 Pesticide Areas</button>
+                        <button onclick="toggleInfestationZones()" class="control-btn">🐛 Infestation Zones</button>
+                        <button onclick="updateMapView('crop-health')" class="control-btn">🌾 Crop Health</button>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <div id="farmMap" class="farm-map"></div>
+                    <div class="map-info-panel">
+                        <div class="info-header">
+                            <h4 data-i18n="farm_details">Farm Details</h4>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-item">
+                                <span class="info-label" data-i18n="location_label">Location:</span>
+                                <span class="info-value">Amritsar, Punjab</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" data-i18n="coordinates">Coordinates:</span>
+                                <span class="info-value">31.6340° N, 74.8723° E</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" data-i18n="elevation">Elevation:</span>
+                                <span class="info-value">234m above sea level</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" data-i18n="soil_type">Soil Type:</span>
+                                <span class="info-value">Sandy Loam Soil</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="map-legend">
+                        <h4 data-i18n="legend">Legend</h4>
+                        <div class="legend-item">
+                            <div class="legend-color pesticide-treated"></div>
+                            <span data-i18n="pesticide_treated_percent">Pesticide Treated (78%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color infestation-high"></div>
+                            <span data-i18n="high_infestation_percent">High Infestation (8%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color infestation-medium"></div>
+                            <span data-i18n="medium_infestation_percent">Medium Infestation (15%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color healthy-crop"></div>
+                            <span data-i18n="healthy_crop_percent">Healthy Crop (77%)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Overview - Analytics Panels Below Map -->
+            <section class="dashboard-overview">
+                <!-- Analytics Cards -->
+                <div class="analytics-grid">
+                    <div class="analytics-card infestation-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-bug"></i>
+                            </div>
+                            <h3 data-i18n="infestation_level">Infestation Level</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="percentage-display">
+                                <span class="percentage-value" id="infestationLevel">23.5</span>
+                                <span class="percentage-symbol">%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 23.5%"></div>
+                            </div>
+                            <p class="card-description" data-i18n="farm_area_affected">of total farm area affected</p>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card pesticide-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-spray-can"></i>
+                            </div>
+                            <h3 data-i18n="pesticide_coverage">Pesticide Coverage</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="percentage-display">
+                                <span class="percentage-value" id="pesticideUsage">78.2</span>
+                                <span class="percentage-symbol">%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 78.2%"></div>
+                            </div>
+                            <p class="card-description" data-i18n="affected_area_treated">of affected area treated</p>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card farm-stats-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-chart-area"></i>
+                            </div>
+                            <h3 data-i18n="farm_statistics">Farm Statistics</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-value">12.5</span>
+                                    <span class="stat-label" data-i18n="acres">Acres</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">4</span>
+                                    <span class="stat-label" data-i18n="zones">Zones</span>
+                                </div>
+                            </div>
+                            <p class="card-description" data-i18n="total_farm_coverage">Total farm coverage</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Farmer Profile Section -->
+            <section class="farmer-profile">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <img src="farmer-3847057_1280.jpg" alt="Farmer Profile" class="farmer-photo">
+                        </div>
+                        <div class="profile-info">
+                            <h2>Rajesh Kumar</h2>
+                            <p class="farmer-id">Farmer ID: FRM-2024-001</p>
+                            <p class="location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Pune, Maharashtra
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-details">
+                        <div class="profile-boxes-grid">
+                            <div class="profile-box">
+                                <div class="box-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="box-label" data-i18n="contact_number">Contact Number</div>
+                                <div class="box-value">+91 98765 43210</div>
+                            </div>
+                            
+                            <div class="profile-box">
+                                <div class="box-icon">
+                                    <i class="fas fa-seedling"></i>
+                                </div>
+                                <div class="box-label" data-i18n="primary_crop">Primary Crop</div>
+                                <div class="box-value">Wheat & Rice</div>
+                            </div>
+                            
+                            <div class="profile-box">
+                                <div class="box-icon">
+                                    <i class="fas fa-expand-arrows-alt"></i>
+                                </div>
+                                <div class="box-label" data-i18n="farm_size_label">Farm Size</div>
+                                <div class="box-value">12.5 Acres</div>
+                            </div>
+                            
+                            <div class="profile-box">
+                                <div class="box-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="box-label" data-i18n="last_survey">Last Survey</div>
+                                <div class="box-value">January 15, 2024</div>
+                            </div>
+                            
+                            <div class="profile-box">
+                                <div class="box-icon">
+                                    <i class="fas fa-user-check"></i>
+                                </div>
+                                <div class="box-label" data-i18n="registration_date">Registration Date</div>
+                                <div class="box-value">March 10, 2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Farm Operations Log Table -->
+            <section class="log-table-section">
+                <h2 data-i18n="farm_operations_log"><i class="fas fa-table"></i> Farm Operations Log</h2>
+                <div class="table-container">
+                    <table class="operations-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="serial_no">Serial No.</th>
+                                <th data-i18n="crop_sown">Crop Sown</th>
+                                <th data-i18n="pesticides_used_litres">Pesticides Used (L)</th>
+                                <th data-i18n="farm_area_acres">Farm Area (Acres)</th>
+                                <th data-i18n="area_sprinkled">Area Sprinkled</th>
+                                <th data-i18n="cost_paid">Cost Paid (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Wheat & Rice</td>
+                                <td>15.5</td>
+                                <td>12.5</td>
+                                <td>8.2 acres</td>
+                                <td>₹4,500</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Wheat</td>
+                                <td>12.0</td>
+                                <td>12.5</td>
+                                <td>10.0 acres</td>
+                                <td>₹3,800</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Rice</td>
+                                <td>18.2</td>
+                                <td>12.5</td>
+                                <td>12.5 acres</td>
+                                <td>₹5,200</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Wheat & Rice</td>
+                                <td>14.8</td>
+                                <td>12.5</td>
+                                <td>9.5 acres</td>
+                                <td>₹4,200</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Wheat</td>
+                                <td>11.5</td>
+                                <td>12.5</td>
+                                <td>7.8 acres</td>
+                                <td>₹3,600</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>Rice</td>
+                                <td>16.3</td>
+                                <td>12.5</td>
+                                <td>11.2 acres</td>
+                                <td>₹4,800</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="image-segmentation.js"></script>
+    <script src="sentinel-api.js"></script>
+    <script src="sentinel-leaflet.js"></script>
+    <script src="translations.js"></script>
+    <script src="portal.js"></script>
+</body>
+</html>

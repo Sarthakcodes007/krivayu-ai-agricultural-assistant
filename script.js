@@ -73,28 +73,25 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
     // Language switching functionality
-    const languageBtn = document.querySelector('.language-btn');
-    const languages = ['english', 'hindi', 'punjabi'];
-    let currentLanguageIndex = 0;
+    const languageButtons = document.querySelectorAll('.language-btn');
     let currentLanguage = document.documentElement.getAttribute('data-language') || 'english';
-    
-    // Set initial language index
-    currentLanguageIndex = languages.indexOf(currentLanguage);
-    if (currentLanguageIndex === -1) currentLanguageIndex = 0;
 
     // Initialize the page with the correct language
     applyTranslations(currentLanguage);
+    updateActiveLanguageButton(currentLanguage);
 
-    // Cycle through languages when the language button is clicked
-    if (languageBtn) {
-        languageBtn.addEventListener('click', function() {
-            currentLanguageIndex = (currentLanguageIndex + 1) % languages.length;
-            currentLanguage = languages[currentLanguageIndex];
-            document.documentElement.setAttribute('data-language', currentLanguage);
-            applyTranslations(currentLanguage);
-            updateLanguageButton();
+    // Add event listeners to all language buttons
+    languageButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const selectedLanguage = this.getAttribute('data-lang');
+            if (selectedLanguage && selectedLanguage !== currentLanguage) {
+                currentLanguage = selectedLanguage;
+                document.documentElement.setAttribute('data-language', currentLanguage);
+                applyTranslations(currentLanguage);
+                updateActiveLanguageButton(currentLanguage);
+            }
         });
-    }
+    });
 
     // Apply translations based on the selected language
     function applyTranslations(language) {
@@ -115,25 +112,15 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Update the language button text to show next language
-    function updateLanguageButton() {
-        if (languageBtn) {
-            const nextLanguageIndex = (currentLanguageIndex + 1) % languages.length;
-            const nextLanguage = languages[nextLanguageIndex];
-            
-            // Display the name of the next language
-            const languageNames = {
-                'english': 'English',
-                'hindi': 'हिंदी', 
-                'punjabi': 'ਪੰਜਾਬੀ'
-            };
-            
-            languageBtn.textContent = languageNames[nextLanguage];
-        }
+    // Update active language button styling
+    function updateActiveLanguageButton(language) {
+        languageButtons.forEach(button => {
+            button.classList.remove('active');
+            if (button.getAttribute('data-lang') === language) {
+                button.classList.add('active');
+            }
+        });
     }
-
-    // Initial update of language button
-    updateLanguageButton();
     
     // Weather widget functionality
     const weatherButton = document.getElementById('get-weather-btn');
